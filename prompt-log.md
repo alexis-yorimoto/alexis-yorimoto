@@ -26,3 +26,9 @@
 - **What you produced:** Live 2026-11-20 inputs (EURUSD close 1.0971, 6-month CME Term SOFR 4.3838%, 6-month Euribor 3.043%) with sources, a populated `model.xlsx` (inputs changed only in the named-range cells, plus provenance text), a market-data memo with a CIP-forward comparison, and this log entry.
 - **What was wrong and how it was caught:** Yahoo returned the inverse pair `EUR=X` (0.9116), not `EURUSD=X`. This was caught by inverting the quote and cross-checking four other sources. Euribor for 11-20 was not posted, so 11-19 was used and noted in the memo. No published 182-day forward was found, so the outside-reference check stays pending. The `CHK_*` checkpoints on Inputs are stale at live inputs, and I left them unchanged because they are documentation only.
 
+## 2026-11-29
+**Tool:** Claude (claude.ai)
+
+- **What I asked:** Documents provided: only spec v0.2 and the Stage 4 market-data memo; compute all hedge outcomes and recommend a strategy.
+- **What you produced:** Derived values: accumulation factors of 1.022163 (USD) and 1.015384 (EUR), a put premium future value of $43,626, a call premium future value of $66,563, and a parity forward of 1.10442 against the 1.1705 quote.Base-case results (receivable) matching my memo: no hedge $2,413,620, forward $2,575,100, money market $2,429,733, put floor $2,369,994. A sensitivity table for seven of the eleven grid points (−5%, −3%, −1%, 0%, +1%, +3%, +5%), with the remaining four described as following the same pattern. Break-evens: forward vs. no hedge at 1.1705, put vs. money market at about 1.1243, put vs. forward at about 1.1903. The payable mirror: forward −$2,575,100, money market −$2,429,733, call cap −$2,480,183. A recommendation for the forward, conditional on the bank confirming that the quote is firm, with a fallback to the money market if a requote lands near 1.104.
+- **What was wrong:** N/A
