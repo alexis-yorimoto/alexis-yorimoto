@@ -20,7 +20,7 @@ FX Transaction Hedging Project — Technical Specification
 | **Updated by**          | Alexis Yorimoto                                            |
 | **Date Created**        | 2026-11-06                                                 |
 | **Date Updated**        | 2026-11-12                                                 |
-| **Version**             | 0.2                                                        |
+| **Version**             | 0.3                                                        |
 | **LLM Used** (optional) | Claude, used to fill the template and to review the spec   |
 | **Role**                | Treasury Analyst                                           |
 | **Audience**            | CFO / Director of Treasury                                 |
